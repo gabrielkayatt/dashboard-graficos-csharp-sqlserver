@@ -1,0 +1,32 @@
+# Visual Studio / .NET
+.vs/
+[Bb]in/
+[Oo]bj/
+packages/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.nupkg
+*.snupkg
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.cache
+*.log
+
+# Credenciais e arquivos com connection string fixa
+Grafico-BD/Conexao.cs
+Grafico-BD/Classes/Conexao.cs
+Grafico-BD/frmGrafico.cs
+Grafico-BD/frmGraficoBD.cs
+.env
+
+# Arquivos do sistema operacional
+Thumbs.db
+Desktop.ini
+.DS_Store

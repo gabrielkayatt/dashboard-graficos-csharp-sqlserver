@@ -1,0 +1,78 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.IO.Ports;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
+
+namespace Grafico_BD
+{
+    public partial class frmGraficoBD1: Form
+    {
+        public frmGraficoBD1()
+        {
+            InitializeComponent();
+        }
+
+        private void frmGraficoBD1_Load(object sender, EventArgs e)
+        {
+            Conexao cn = new Conexao();
+            try
+            {
+                cn.query = "SELECT * FROM tab_produtos ORDER BY nome";
+                cn.comando = new SqlCommand(cn.query, cn.conexao);
+                cn.AbreConexao();
+                cn.da = new SqlDataAdapter(cn.comando);
+                cn.dt = new DataTable();
+                cn.da.Fill(cn.dt);
+
+                // Limpa o gráfico
+                chart1.Series.Clear();
+                chart1.Titles.Clear();
+
+                Series serie = new Series("Estoque de produtos");
+
+                // Tipo do gráfico e formatação
+                serie.ChartType = SeriesChartType.Column;
+                serie.BorderColor = System.Drawing.Color.DimGray;
+                serie.BorderWidth = 1;
+                serie.ShadowOffset = 2;
+
+                // Gerar um randômico para as cores das barras
+                Random rnd = new Random();
+
+                foreach(DataRow linha in cn.dt.Rows)
+                {
+                    string nome = linha["nome"].ToString();
+                    int quantidade = Convert.ToInt32(linha["quantidade"]);
+
+                    int idx = serie.Points.AddXY(nome, quantidade);
+                    serie.Points[idx].Color =
+                        System.Drawing.Color.FromArgb(rnd.Next(100, 256),
+                                                      rnd.Next(100, 256),
+                                                      rnd.Next(100, 256));
+
+                }
+
+                chart1.Series.Add(serie);
+                chart1.Titles.Add("Quantidade em estoque");
+                chart1.ChartAreas[0].AxisX.Title = "Produto";
+                chart1.ChartAreas[0].AxisY.Title = "Quantidade";
+
+                // Garante que todos os nomes apareçam
+                chart1.ChartAreas[0].AxisX.LabelStyle.Angle = -30;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+    }
+}
